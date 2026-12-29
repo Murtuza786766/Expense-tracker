@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Expense Tracker</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;text-align:center;padding:20px}
+.box{background:white;max-width:400px;margin:auto;padding:20px;border-radius:10px}
+input,button{padding:10px;margin:5px;width:80%}
+button{background:#007bff;color:white;border:none;border-radius:5px}
+li{text-align:left;margin:8px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>My Expense Tracker</h2>
+<input id="name" placeholder="Kharcha kis pe kiya? e.g. Food">
+<input id="amount" type="number" placeholder="Kitne rupees?">
+<button onclick="addExpense()">Add Expense</button>
+<h3>Total: Rs. <span id="total">0</span></h3>
+<ul id="list"></ul>
+</div>
+<script>
+let total = 0;
+function addExpense(){
+  let name = document.getElementById("name").value;
+  let amount = Number(document.getElementById("amount").value);
+  if(name=="" || amount<=0){ alert("Naam aur amount dono dalo"); return; }
+  total += amount;
+  document.getElementById("total").innerText = total;
+  let li = document.createElement("li");
+  li.innerText = name + " - Rs. " + amount;
+  document.getElementById("list").appendChild(li);
+  document.getElementById("name").value="";
+  document.getElementById("amount").value="";
+}
+</script>
+</body>
+</html>
